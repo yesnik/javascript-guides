@@ -1,6 +1,10 @@
 # React hooks
 
-Hooks are a new addition in React 16.8. They let you use state and other React features without writing a class.
+Hooks are a new addition in React 16.8. With the power of hooks function components are totally dynamic:
+
+- we can handle states
+- we can handle life cycle methods in a more cleaner way
+- we don't have depend on a class components anymore
 
 ```js
 // src/App.js
