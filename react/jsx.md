@@ -8,7 +8,10 @@ Note that browsers don’t understand JSX out of the box, so you’ll need a Jav
 
 ### 1. Return a single root element 
 
-Component can't return multiple JSX tags. You have to wrap them into a shared parent, like a `<div>...</div>` or an empty `<>...</>` wrapper:
+Component can't return multiple JSX tags. You have to wrap them into a shared parent, for example: 
+
+- `<div>...</div>`
+- *Fragment* - an empty `<>...</>` wrapper
 
 ```jsx
 function MyApp() {
@@ -20,6 +23,7 @@ function MyApp() {
   );
 }
 ```
+
 ### 2. Close all tags
 
 ```js
