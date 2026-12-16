@@ -1,5 +1,12 @@
 # Prop Types
 
+Props usage practices:
+
+- Props enable component reusability
+- Always treat props as read-only
+- Use PropTypes or TypeScript for type safety
+- Set default props for robustness
+
 File `src/components/Greetings.tsx`:
 
 ```js
