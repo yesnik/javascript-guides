@@ -83,6 +83,8 @@ return (
 
 ## Conditional rendering
 
+### Element variables
+
 ```jsx
 export default function App() {
   let content;
@@ -96,7 +98,7 @@ export default function App() {
 }
 ```
 
-Ternary operator:
+### Ternary operator
 
 ```jsx
 export default function App() {
@@ -110,6 +112,10 @@ export default function App() {
 }
 ```
 
+Avoid deeply nested ternaries, as it makes the code unreadable.
+
+### Logical `&&`
+
 If we don't need the `else` branch, we can use a shorter `logical &&` syntax:
 
 ```jsx
@@ -117,10 +123,25 @@ authorized && (
   <Header title="Welcome" />
 );
 ```
+
 It's used for:
 
 - showing optional elements
 - hiding elements without using `else`
+
+### Switch statement
+
+It's good for multi state logic, but it's rarely used.
+
+```jsx
+const getView = () => {
+  switch(mode) {
+    case "edit": return <EditForm />;
+    case "show": return <ShowItem />;
+    default: return <NotFound />;
+  }
+}
+```
 
 ## Render lists
 
