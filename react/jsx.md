@@ -117,6 +117,10 @@ authorized && (
   <Header title="Welcome" />
 );
 ```
+It's used for:
+
+- showing optional elements
+- hiding elements without using `else`
 
 ## Render lists
 
