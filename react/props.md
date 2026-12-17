@@ -237,3 +237,7 @@ const GrandChild = () => {
 
 export default GrandChild;
 ```
+
+### Solution 3: Redux / Zustand
+
+App wide complex state.
