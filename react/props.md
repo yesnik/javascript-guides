@@ -77,6 +77,8 @@ const GrandChild = ({ product }) => <h2>{product}</h2> />; // <-- Only this comp
 - Design components become more flexible and self-contained
 - Cleaner, flexible, no intermediate props
 
+#### Javascript
+
 ```jsx
 const Product = ({children}) => <div className="product">{children}</div>
 
@@ -84,7 +86,9 @@ const Product = ({children}) => <div className="product">{children}</div>
   <ProductInfo product={product} />
 </Product>
 ```
---
+
+#### Typescript
+
 File `App.tsx`:
 
 ```tsx
@@ -128,3 +132,108 @@ export default GrandChild;
 
 You need to design your components so that whatever component require the props only it should receive it,
 not everyone in the hierarchy.
+
+### Solution 2: Context API
+
+- Global / shared state (example: theme, user, auth)
+- It allows to avoid passing props manually through all levels
+
+#### Javascript
+
+```jsx
+const UserContext = React.createContext();
+
+const App = () => {
+    <UserContext.Provider value="Kenny">
+        <Parent />
+    </UserContext.Provider>
+}
+```
+
+All the components listed under the user context provider will be able to receive the value of the user context.
+
+Any component which is not in the hierarchy would not be able to use that value.
+
+Accessing context:
+
+- using `useContext` hook
+- Clean, no intermediate layers, solves prop drilling
+
+```jsx
+const GrandChild = () => {
+    const user = useContext(UserContext);
+    return <h1>{user}</h1>
+}
+```
+
+#### Typescript
+
+File `src/context/UserContext.tsx`:
+
+```tsx
+import { createContext } from "react";
+
+export const UserContext = createContext<string | null>(null);
+```
+
+File `src/App.tsx`:
+
+```tsx
+import { UserContext } from "./context/UserContext";
+
+function App() {
+  const userName = "Ivan";
+  return (
+    <UserContext.Provider value={userName}>
+      <Parent />
+    </ UserContext.Provider>
+  );
+}
+```
+
+File `src/components/Parent.tsx`:
+
+```tsx
+import React from 'react';
+import Child from './Child';
+
+const Parent = () => {
+    return (
+        <Child />
+    );
+}
+
+export default Parent;
+```
+
+File `src/components/Child.tsx`:
+
+```tsx
+import React from 'react';
+import GrandChild from './GrandChild';
+
+const Child = () => {
+    return (
+        <GrandChild />
+    );
+}
+
+export default Child;
+```
+
+File `src/components/GrandChild.tsx`:
+
+```tsx
+import React, { useContext } from 'react';
+import { UserContext } from '../../context/UserContext';
+
+const GrandChild = () => {
+    const user = useContext(UserContext);
+
+    return (
+        <div>Welcome {user}</div>
+    );
+}
+
+export default GrandChild;
+```
