@@ -137,6 +137,7 @@ not everyone in the hierarchy.
 
 - Global / shared state (example: theme, user, auth)
 - It allows to avoid passing props manually through all levels
+- Use it for deeply shared data
 
 #### Javascript
 
