@@ -171,8 +171,18 @@ export default function App() {
 }
 ```
 
-**Important:** `<li>` must have a `key` attribute. 
-For each item in a list, we should pass a string or a number that uniquely identifies that item among its siblings.
+**Important:** 
+
+- `<li>` must have a `key` attribute. For each item in a list, we should pass a string or a number that uniquely identifies that item among its siblings
+- Keys must be stable across renders, it should not be some random value
+- Don't use array indices, unless:
+  - List is static
+  - Items never reorder 
+- Keys help React:
+  - to indentify which items changed
+  - to prevent unnecessary re-renders
+  - to preserve component state
+- Enables efficient diffing in the Virtual DOM
 
 ## Respond to events
 
