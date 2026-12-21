@@ -30,13 +30,39 @@ Limitations:
 - Leads to less separation of concern
 - Not useful for reusability purposes: it becomes messy in large apps
 
+## CSS Stylesheets
+
+### Global CSS
+
+Styles apply globally across components. Good for reset styles, typography, and base layout.
+
+Importing CSS:
+
+```
+import './App.css';
+```
+
+- We can import .css files directly into components or main the file
+- It's useful for basic styling or when working with legacy projects
+
+Cons:
+
+- All styles are shared globally, which can cause conflicts. Only the variation of css-class which is last applied will be applied on your screen.
+- Not scoped to components, which can lead to issues that is hard to debug. We have to be very careful that
+  nobody ese is defining the same class name.
+
 ## CSS Modules
 
 Create React App supports [CSS Modules](https://create-react-app.dev/docs/adding-a-css-modules-stylesheet) right out of the box since version 2.
 
+Local Scope:
+
+- Styles are scoped to individual components automatically
+- It prevents name collisions using generated unique class names
+
 You just have to create a file with the extension `.module.css`
 
-For example, file `App.module.css`:
+For example, file `Button.module.css`:
 
 ```css
 .Button {
@@ -47,7 +73,7 @@ For example, file `App.module.css`:
 Now we can use styles at `App.js`:
 
 ```jsx
-import styles from './App.module.css';
+import styles from './Button.module.css';
 
 <button className={styles.Button}>Send</button>
 ```
