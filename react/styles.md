@@ -77,3 +77,16 @@ import styles from './Button.module.css';
 
 <button className={styles.Button}>Send</button>
 ```
+
+## Styled Components
+
+[Styled components](https://github.com/styled-components/styled-components) allow to write CSS in Javascript using tagged template literals:
+
+```tsx
+import styled from 'styled-components';
+
+const Button = styled.button`
+  background: white;
+  color: red;
+`;
+```
