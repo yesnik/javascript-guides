@@ -90,3 +90,10 @@ const Button = styled.button`
   color: red;
 `;
 ```
+
+Pros:
+
+- CSS in the same file as business logic. Everything is defined in one place
+- Scoped styles. No need to worry about the collisions
+- Dynamic styling via props
+- Cleaner separation of concern compared to the inline styles
