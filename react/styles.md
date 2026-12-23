@@ -157,3 +157,87 @@ Usage at `App.tsx`:
   highlighted
 />
 ```
+
+### Theming Support
+
+Props use a `ThemeProvider` to define global theme values like colors or fonts can control styles dynamically.
+It can wrap around our app.
+
+File `main.tsx`
+```tsx
+// ...
+import { ThemeProvider } from "styled-components";
+import { theme } from "./theme/my-app-theme.ts";
+
+createRoot(document.getElementById("root")!).render(
+  <StrictMode>
+    <ThemeProvider theme={theme}>
+      <App />
+    </ThemeProvider>
+  </StrictMode>,
+);
+```
+
+This becomes very useful when we want to design a default theme for our app and we can use all these colors here.
+
+File `src/theme/my-app-theme.ts`:
+
+```ts
+export const theme = {
+  colors: {
+    primary: "#7dcbff",
+    secondary: "#bba982",
+    text: "#0f1435",
+    background: "#ddfff8",
+  },
+  fontSizes: {
+    heading: "24px",
+    body: "16px",
+  },
+};
+
+import "styled-components";
+
+declare module 'styled-components' {
+    export interface DefaultTheme {
+        colors :{
+            primary:string;
+            secondary:string;
+            text:string;
+            background:string;
+        };
+        fontSizes: {
+            heading:string;
+            body:string;
+        }
+    }
+}
+```
+
+Usage at `src\components\GreetingCardTheme.tsx`:
+
+```tsx
+import styled from "styled-components";
+
+const Card = styled.div`
+    border-radius: 10px;
+    padding: 20px;
+    background-color: ${({theme}) => (theme.colors.background) };
+    color: ${({theme}) => (theme.colors.text) };
+    border: 3px solid #aaa;
+`;
+
+const Title = styled.h2`
+  font-size: ${({theme}) => (theme.fontSizes.heading) };
+  color: ${({theme}) => (theme.colors.primary) };
+`;
+
+const GreetingCardTheme = () => {
+  return <Card>
+    <Title>Welcome to this component</Title>
+    <p>This card is for global theme values</p>
+  </Card>;
+};
+
+export default GreetingCardTheme;
+```
