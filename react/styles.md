@@ -97,3 +97,63 @@ Pros:
 - Scoped styles. No need to worry about the collisions
 - Dynamic styling via props
 - Cleaner separation of concern compared to the inline styles
+
+### Dynamic styling
+
+Props can control styles dynamically
+
+```tsx
+const Button = styled.button`
+    color: ${props => props.warning ? 'red' : 'black'}
+`;
+```
+
+When you're receiving a prop in your style component, you should be using a dollar sign as a good practice.
+
+File `src/components/GreetingCard.tsx`:
+
+```tsx
+import React from "react";
+import styled from "styled-components";
+
+type GreetingPropsType = {
+  name: string;
+  message?: string;
+  highlighted?: boolean;
+};
+
+const Card = styled.div<{$highlighted?: boolean}>`
+    border: 2px solid ${ ({$highlighted}) => ($highlighted ? 'yellow' : '#ccc') };
+    padding: 20px;
+    width: 300px;
+`;
+
+const Name = styled.h2`
+  color: #2e7d11;
+  margin-bottom: 15px;
+`;
+
+const Message = styled.p`
+  font-size: 18px;
+  color: orange;
+`;
+
+const GreetingCard: React.FC<GreetingPropsType> = ({ name, message, highlighted = false }) => {
+  return <Card $highlighted={highlighted}>
+    <Name>{name}</Name>
+    <Message>{message}</Message>
+  </Card>;
+};
+
+export default GreetingCard;
+```
+
+Usage at `App.tsx`:
+
+```tsx
+<GreetingCard 
+  name="Kenny" 
+  message="Welcome to styled component" 
+  highlighted
+/>
+```
