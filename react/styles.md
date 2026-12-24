@@ -91,12 +91,18 @@ const Button = styled.button`
 `;
 ```
 
-Pros CSS-in-JS:
+### Pros CSS-in-JS
 
 - All in one file (JS, CSS). It boosts developer speed
 - Component scoped styles. No global conflicts
 - Dynamic, conditional and theme-based styling via props
 - Cleaner separation of concern compared to the inline styles
+
+### Cons CSS-in-JS
+
+- Slight runtime performance overhead, because the style has to be injected directly onto the runtime into our components
+- Styles not always visible in browser dev tools as traditional CSS
+- May be overkill for static styles or small projects
 
 ### Dynamic styling
 
