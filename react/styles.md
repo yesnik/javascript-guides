@@ -91,11 +91,11 @@ const Button = styled.button`
 `;
 ```
 
-Pros:
+Pros CSS-in-JS:
 
-- CSS in the same file as business logic. Everything is defined in one place
-- Scoped styles. No need to worry about the collisions
-- Dynamic styling via props
+- All in one file (JS, CSS). It boosts developer speed
+- Component scoped styles. No global conflicts
+- Dynamic, conditional and theme-based styling via props
 - Cleaner separation of concern compared to the inline styles
 
 ### Dynamic styling
