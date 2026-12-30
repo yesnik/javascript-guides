@@ -6,6 +6,9 @@ Hooks are a new addition in React 16.8. With the power of hooks function compone
 - we can handle life cycle methods in a more cleaner way
 - we don't have depend on a class components anymore
 - we can just create and call hooks inside a functional component
+- we get cleaner JSX, easier debugging, better readability - logic stays close to UI
+
+## Hooks vs Class Based Components
 
 Hooks were created to solve problems of class components:
 
@@ -20,7 +23,7 @@ Higher Order Components:
 - Used to reuse component logic, like fetching data, access control, logging, etc.
 - Utilized in class components for hooks like functionality.
 
-Wrapper Hell example:
+### Wrapper Hell
 
 ```jsx
 export default withRouter(
@@ -53,6 +56,49 @@ function MyComponent() {
 ```
 
 Hooks let us compose logic cleanly inside components, reducing the need for deeply nested wrappers.
+
+### this keyword confusion
+
+Example of class based component:
+
+```tsx
+import React from 'react';
+
+class Welcome extends React.Component {
+  constructor(props: any) {
+    super(props);
+    this.state = {name: "Kenny"}
+  }
+
+  handleClick() {
+    console.log("Hello, " + this.state.name); // `this` is required here!
+  }
+
+  render() {
+    return <button onClick={this.handleClick.bind(this)}>Say hello</button>
+  }
+}
+
+export default Welcome;
+```
+
+Here `this` is used to refer to the component instance.
+
+The functional component with the same logic:
+
+```tsx
+import { useState } from "react";
+
+export default function WelcomeHook() {
+    const [name, setName] = useState("Kenny");
+
+    const handleClick = () => {
+        console.log("Hello, " + name) // no `this` is required
+    }
+
+    return <button onClick={handleClick}>Say hi</button>;
+}
+```
 
 ## useState
 
@@ -102,4 +148,3 @@ Data loading on mount.
 ## useContext
 
 Centralized state management.
-
